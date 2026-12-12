@@ -275,7 +275,7 @@ def consultapesocajas(request):
 
     # Obtener registros desde el 07 de diciembre de 2026
     registros = Actpeso.objects.filter(
-        fecha__gte=fecha_inicio
+        fechasalidafruta__gte=fecha_inicio
     )
 
     opcion2 = None
