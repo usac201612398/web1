@@ -208,7 +208,7 @@ document.getElementById('consultar').addEventListener('click', function() {
     tbody.innerHTML = '';
     tbody2.innerHTML = '';
 
-    fetch('{% url "recepcionesFruta_reporteAcum" %}', { // Asegúrate de poner la URL correcta
+    fetch('{% url "salidasFruta_actpesocajas" %}', { // Asegúrate de poner la URL correcta
         method: 'POST',
         headers: {
             'Content-Type': 'application/x-www-form-urlencoded',
