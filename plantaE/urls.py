@@ -251,6 +251,7 @@ urlpatterns = [
     path('dashboard/', views.dashboard_acumfruta, name='dashboard_acumfruta'),
     path('dashboardkgxm2/', views.dashboard_acumfrutakgxm2, name='dashboard_acumfrutakgxm2'),
     path('salidasFruta/consultaaprovechamientos', views.poraprovechamientos, name='salidasFruta_aprovechamietos'),
+    path('salidasFruta/consultapesocajas', views.consultapesocajas, name='salidasFruta_actpesocajas'),
     path('salidasFruta/consultaaprovechamientosger', views.poraprovechamientosger, name='salidasFruta_aprovechamietosger'),
     path('salidasFruta/consultaaprovechamientosempger', views.poraprovechamientosempger, name='salidasFruta_aprovechamietosempger'),
     path('salidasFruta/consultaaprovechamientosgerglobal', views.poraprovechamientosgerglobal, name='salidasFruta_aprovechamietosgerglobal'),

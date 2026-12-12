@@ -267,6 +267,77 @@ def semanalprodterm_pivot_productor(request):
         'registros_json': registros_json,
     })
 
+
+def consultapesocajas(request):
+    today = timezone.now().date()
+
+     # Obtener todos los registros para el usuario y la fecha
+    registros = Recepciones.objects.filter(fecha=today)
+
+   # Crear un DataFrame a partir de los registros, incluyendo todas las columnas
+    df = pd.DataFrame(list(registros.values()),columns=['fecha','finca','cultivo','variedad','cajas','libras'])
+
+    # Agrupar por 'variedad' y sumar las 'cajas'
+    df_agrupado = df.groupby(['variedad','cultivo','finca'], as_index=False).agg(
+        total_cajas=('cajas', 'sum'),
+        cultivo=('cultivo', 'first'),  # Conservar el primer correo asociado
+        fecha=('fecha', 'first'),
+        variedad=('variedad', 'first'),
+        finca=('finca', 'first'),
+        total_libras=('libras', 'sum')    # Conservar la primera fecha asociada
+    )
+
+    # Convertir el DataFrame a una lista de diccionarios para pasarlo a la plantilla
+    registros_finales = df_agrupado.to_dict(orient='records')
+
+    # Agrupar por 'cultivo' y sumar las 'cajas'
+    df_agrupado = df.groupby(['cultivo','finca'], as_index=False).agg(
+        total_cajas=('cajas', 'sum'),
+        cultivo=('cultivo', 'first'),  # Conservar el primer correo asociado
+        fecha=('fecha', 'first'),
+        variedad=('variedad', 'first'),
+        finca=('finca', 'first'),
+        total_libras=('libras', 'sum')    # Conservar la primera fecha asociada
+    )
+
+    registros_finales2 = df_agrupado.to_dict(orient='records')
+
+    if request.method == 'POST':
+        opcion2 = request.POST.get('opcion2')
+         # Obtener todos los registros para el usuario y la fecha
+        registros = Recepciones.objects.filter(fecha=opcion2)
+
+    # Crear un DataFrame a partir de los registros, incluyendo todas las columnas
+        df = pd.DataFrame(list(registros.values()),columns=['fecha','finca','cultivo','variedad','cajas','libras'])
+
+        # Agrupar por 'variedad' y sumar las 'cajas'
+        df_agrupado = df.groupby(['variedad','cultivo','finca'], as_index=False).agg(
+            total_cajas=('cajas', 'sum'),
+            cultivo=('cultivo', 'first'),  # Conservar el primer correo asociado
+            fecha=('fecha', 'first'),
+            variedad=('variedad', 'first'),
+            finca=('finca', 'first'),
+            total_libras=('libras', 'sum')    # Conservar la primera fecha asociada
+        )
+
+        # Convertir el DataFrame a una lista de diccionarios para pasarlo a la plantilla
+        registros_finales = df_agrupado.to_dict(orient='records')
+
+        # Agrupar por 'cultivo' y sumar las 'cajas'
+        df_agrupado = df.groupby(['cultivo','finca'], as_index=False).agg(
+            total_cajas=('cajas', 'sum'),
+            cultivo=('cultivo', 'first'),  # Conservar el primer correo asociado
+            fecha=('fecha', 'first'),
+            variedad=('variedad', 'first'),
+            finca=('finca', 'first'),
+            total_libras=('libras', 'sum')    # Conservar la primera fecha asociada
+        )
+
+        registros_finales2 = df_agrupado.to_dict(orient='records')
+        return JsonResponse({'datos': list(registros_finales),'opcion2':opcion2,'resumen':registros_finales2}, safe=False)
+
+    return render(request, 'plantaE/reportetecnicos/actpesos_tecnicos.html', {'registros': registros_finales, 'registros2': registros_finales2})
+
 def recepciones_reporteAcum(request):
     today = timezone.now().date()
 
