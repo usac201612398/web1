@@ -287,7 +287,7 @@ def consultapesocajas(request):
 
         if opcion2:
             registros = registros.filter(
-                orden=opcion2
+                fechasalidafruta=opcion2
             )
 
     # Convertir registros a DataFrame
