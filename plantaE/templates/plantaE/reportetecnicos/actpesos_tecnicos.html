@@ -59,23 +59,6 @@
     <h1 class="roboto">Panel</h1>
 
     <br>
-    <div class = "container"> 
-        <div class="half">
-            <div class="box">
-                <a href="{% url 'recepcionesFruta_reporteAcumSem' %}">Acumulado Semanal</a> 
-            </div>
-
-            <div class="box">
-                <a href="{% url 'recepcionesFruta_reporteAcumKgm2Orden' %}">kxm2 - Orden</a> 
-            </div>
-
-            <div class="box">
-                <a href="{% url 'recepcionesFruta_reportecurva' %}">Curva Kgxm2</a> 
-            </div>
-            
-        </div>
-           
-    </div>
 
     <div class = "container">
         <div class="half">
@@ -114,10 +97,13 @@
                     <tr class="header">
                     <th >Fecha</th>
                     <th >Finca</th>
+                    <th >Orden</th>
                     <th >Cultivo</th>
-                    <th >Variedad</th>
+                    <th >Estructura</th>
+                    <th >Tipo de caja</th>
                     <th >Cajas</th>
                     <th >Libras</th>
+                    <th >PesoxCaja</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -126,10 +112,13 @@
                  
                     <td>{{registro.fecha}}</td>
                     <td>{{registro.finca}}</td>
+                    <td>{{registro.orden}}</td>
                     <td>{{registro.cultivo}}</td>
-                    <td>{{registro.variedad}}</td>
+                    <td>{{registro.estructura}}</td>
+                    <td>{{registro.tipodecaja}}</td>
                     <td class="number-cell" data-value="{{ registro.total_cajas }}">{{ registro.total_cajas }}</td>
                     <td class="number-cell" data-value="{{ registro.total_libras }}">{{ registro.total_libras }}</td>
+                    <td class="number-cell" data-value="{{ registro.peso_por_caja}}">{{ registro.peso_por_caja }}</td>
                         
                 </tr> 
                         
@@ -150,10 +139,13 @@
                         <tr class="header">
                         <th >Fecha</th>
                         <th >Finca</th>
+                        <th >Orden</th>
                         <th >Cultivo</th>
-                        <th >Variedad</th>
+                        <th >Estructura</th>                        
+                        <th >Tipo de caja</th>
                         <th >Cajas</th>
                         <th >Libras</th>
+                        <th >PesoxCaja</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -162,10 +154,13 @@
                      
                         <td>{{registro.fecha}}</td>
                         <td>{{registro.finca}}</td>
+                        <td>{{registro.orden}}</td>
                         <td>{{registro.cultivo}}</td>
+                        <td>{{registro.estructura}}</td>
                         <td>-</td>
                         <td class="number-cell" data-value="{{ registro.total_cajas }}">{{ registro.total_cajas }}</td>
                         <td class="number-cell" data-value="{{ registro.total_libras }}">{{ registro.total_libras }}</td>
+                        <td class="number-cell" data-value="{{ registro.peso_por_caja }}">{{ registro.peso_por_caja }}</td>
                         
                     </tr> 
                             
