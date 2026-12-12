@@ -223,7 +223,7 @@ document.getElementById('consultar').addEventListener('click', function() {
         console.log(data)
         data.datos.forEach(item => {
             const fila = document.createElement('tr');
-            fila.innerHTML = `<td>${item.fecha}</td><td>${item.finca}</td><td>${item.cultivo}</td><td>${item.variedad}</td><td>${item.total_cajas}</td><td>${item.total_libras}</td>`;
+            fila.innerHTML = `<td>${item.fechasalidafruta}</td><td>${item.finca}</td><td>${item.orden}</td><td>${item.cultivo}</td><td>${item.estructura}</td><td>${item.tipodecaja}</td><td>${item.total_cajas}</td><td>${item.total_libras}</td><td>${item.peso_por_caja}</td>`;
             
             tbody.appendChild(fila);
 
@@ -231,7 +231,7 @@ document.getElementById('consultar').addEventListener('click', function() {
 
         data.resumen.forEach(item => {
             const fila = document.createElement('tr');
-            fila.innerHTML = `<td>${item.fecha}</td><td>${item.finca}</td><td>${item.cultivo}</td><td>-</td><td>${item.total_cajas}</td><td>${item.total_libras}</td>`;
+            fila.innerHTML = `<td>${item.fechasalidafruta}</td><td>${item.finca}</td><td>${item.orden}</td><td>${item.cultivo}</td><td>${item.estructura}</td><td>-</td><td>${item.total_cajas}</td><td>${item.total_libras}</td><td>${item.libras_por_caja}</td>`;
             
             tbody2.appendChild(fila);
         });
