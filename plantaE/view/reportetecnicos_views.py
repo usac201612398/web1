@@ -15,6 +15,7 @@ from openpyxl import Workbook
 from .auxiliares import *
 from plantaE.models import (
     AcumFruta,
+    Actpeso,
     Recepciones,
     Boletas,
     datosProduccion,
@@ -273,7 +274,7 @@ def consultapesocajas(request):
     fecha_inicio = datetime.date(2026, 12, 7)
 
     # Obtener registros desde el 07 de diciembre de 2026
-    registros = actpeso.objects.filter(
+    registros = Actpeso.objects.filter(
         fecha__gte=fecha_inicio
     )
 
