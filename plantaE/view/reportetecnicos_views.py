@@ -270,7 +270,7 @@ def semanalprodterm_pivot_productor(request):
 def consultapesocajas(request):
 
     # Fecha mínima permitida
-    fecha_inicio = date(2026, 12, 7)
+    fecha_inicio = datetime.date(2026, 12, 7)
 
     # Obtener registros desde el 07 de diciembre de 2026
     registros = actpeso.objects.filter(
@@ -396,7 +396,7 @@ def consultapesocajas(request):
             'registros2': registros_finales2
         }
     )
-
+    
 def recepciones_reporteAcum(request):
     today = timezone.now().date()
 
