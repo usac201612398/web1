@@ -267,76 +267,135 @@ def semanalprodterm_pivot_productor(request):
         'registros_json': registros_json,
     })
 
-
 def consultapesocajas(request):
-    today = timezone.now().date()
 
-     # Obtener todos los registros para el usuario y la fecha
-    registros = Recepciones.objects.filter(fecha=today)
+    # Fecha mínima permitida
+    fecha_inicio = date(2026, 12, 7)
 
-   # Crear un DataFrame a partir de los registros, incluyendo todas las columnas
-    df = pd.DataFrame(list(registros.values()),columns=['fecha','finca','cultivo','variedad','cajas','libras'])
-
-    # Agrupar por 'variedad' y sumar las 'cajas'
-    df_agrupado = df.groupby(['variedad','cultivo','finca'], as_index=False).agg(
-        total_cajas=('cajas', 'sum'),
-        cultivo=('cultivo', 'first'),  # Conservar el primer correo asociado
-        fecha=('fecha', 'first'),
-        variedad=('variedad', 'first'),
-        finca=('finca', 'first'),
-        total_libras=('libras', 'sum')    # Conservar la primera fecha asociada
+    # Obtener registros desde el 07 de diciembre de 2026
+    registros = actpeso.objects.filter(
+        fecha__gte=fecha_inicio
     )
 
-    # Convertir el DataFrame a una lista de diccionarios para pasarlo a la plantilla
-    registros_finales = df_agrupado.to_dict(orient='records')
+    opcion2 = None
 
-    # Agrupar por 'cultivo' y sumar las 'cajas'
-    df_agrupado = df.groupby(['cultivo','finca'], as_index=False).agg(
-        total_cajas=('cajas', 'sum'),
-        cultivo=('cultivo', 'first'),  # Conservar el primer correo asociado
-        fecha=('fecha', 'first'),
-        variedad=('variedad', 'first'),
-        finca=('finca', 'first'),
-        total_libras=('libras', 'sum')    # Conservar la primera fecha asociada
+    # Aplicar filtro si es una petición POST
+    if request.method == 'POST':
+
+        opcion2 = request.POST.get('opcion2')
+
+        if opcion2:
+            registros = registros.filter(
+                orden=opcion2
+            )
+
+    # Convertir registros a DataFrame
+    df = pd.DataFrame(
+        list(registros.values(
+            'fechasalidafruta',
+            'finca',
+            'cultivo',
+            'orden',
+            'estructura',
+            'tipodecaja',
+            'cajas',
+            'libras'
+        ))
     )
 
-    registros_finales2 = df_agrupado.to_dict(orient='records')
+    registros_finales = []
+    registros_finales2 = []
+
+    if not df.empty:
+
+        # Convertir columnas a números
+        df['cajas'] = pd.to_numeric(
+            df['cajas'], errors='coerce'
+        ).fillna(0)
+
+        df['libras'] = pd.to_numeric(
+            df['libras'], errors='coerce'
+        ).fillna(0)
+
+        # ==========================================
+        # PRIMER AGRUPAMIENTO
+        # Por orden, finca, estructura y tipo de caja
+        # ==========================================
+
+        df_agrupado = df.groupby(
+            ['orden', 'finca', 'estructura', 'tipodecaja'],
+            as_index=False
+        ).agg(
+            total_cajas=('cajas', 'sum'),
+            total_libras=('libras', 'sum'),
+            cultivo=('cultivo', 'first'),
+            fechasalidafruta=('fechasalidafruta', 'first')
+        )
+
+        # Calcular peso promedio por caja
+        df_agrupado['peso_por_caja'] = (
+            df_agrupado['total_libras']
+            .div(df_agrupado['total_cajas'].replace(0, float('nan')))
+            .fillna(0)
+            .round(2)
+        )
+
+        registros_finales = df_agrupado.to_dict(
+            orient='records'
+        )
+
+        # ==========================================
+        # SEGUNDO AGRUPAMIENTO
+        # Por orden, finca y estructura
+        # ==========================================
+
+        df_agrupado2 = df.groupby(
+            ['orden', 'finca', 'estructura'],
+            as_index=False
+        ).agg(
+            total_cajas=('cajas', 'sum'),
+            total_libras=('libras', 'sum'),
+            cultivo=('cultivo', 'first'),
+            fechasalidafruta=('fechasalidafruta', 'first'),
+            tipodecaja=('tipodecaja', 'first')
+        )
+
+        # Calcular peso promedio por caja
+        df_agrupado2['peso_por_caja'] = (
+            df_agrupado2['total_libras']
+            .div(df_agrupado2['total_cajas'].replace(0, float('nan')))
+            .fillna(0)
+            .round(2)
+        )
+
+        registros_finales2 = df_agrupado2.to_dict(
+            orient='records'
+        )
+
+    # ==========================================
+    # RESPUESTA POST
+    # ==========================================
 
     if request.method == 'POST':
-        opcion2 = request.POST.get('opcion2')
-         # Obtener todos los registros para el usuario y la fecha
-        registros = Recepciones.objects.filter(fecha=opcion2)
 
-    # Crear un DataFrame a partir de los registros, incluyendo todas las columnas
-        df = pd.DataFrame(list(registros.values()),columns=['fecha','finca','cultivo','variedad','cajas','libras'])
+        return JsonResponse({
+            'datos': registros_finales,
+            'opcion2': opcion2,
+            'resumen': registros_finales2
+        })
 
-        # Agrupar por 'variedad' y sumar las 'cajas'
-        df_agrupado = df.groupby(['variedad','cultivo','finca'], as_index=False).agg(
-            total_cajas=('cajas', 'sum'),
-            cultivo=('cultivo', 'first'),  # Conservar el primer correo asociado
-            fecha=('fecha', 'first'),
-            variedad=('variedad', 'first'),
-            finca=('finca', 'first'),
-            total_libras=('libras', 'sum')    # Conservar la primera fecha asociada
-        )
+    # ==========================================
+    # RESPUESTA GET
+    # ==========================================
 
-        # Convertir el DataFrame a una lista de diccionarios para pasarlo a la plantilla
-        registros_finales = df_agrupado.to_dict(orient='records')
-
-        # Agrupar por 'cultivo' y sumar las 'cajas'
-        df_agrupado = df.groupby(['cultivo','finca'], as_index=False).agg(
-            total_cajas=('cajas', 'sum'),
-            cultivo=('cultivo', 'first'),  # Conservar el primer correo asociado
-            fecha=('fecha', 'first'),
-            variedad=('variedad', 'first'),
-            finca=('finca', 'first'),
-            total_libras=('libras', 'sum')    # Conservar la primera fecha asociada
-        )
-
-        registros_finales2 = df_agrupado.to_dict(orient='records')
-        return JsonResponse({'datos': list(registros_finales),'opcion2':opcion2,'resumen':registros_finales2}, safe=False)
-
-    return render(request, 'plantaE/reportetecnicos/actpesos_tecnicos.html', {'registros': registros_finales, 'registros2': registros_finales2})
+    return render(
+        request,
+        'plantaE/reportetecnicos/actpesos_tecnicos.html',
+        {
+            'registros': registros_finales,
+            'registros2': registros_finales2
+        }
+    )
 
 def recepciones_reporteAcum(request):
     today = timezone.now().date()
