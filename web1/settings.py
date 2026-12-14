@@ -130,7 +130,7 @@ AUTHENTICATION_BACKENDS = [
 ]
 
 client_id = 'd27b7533-221a-4742-b79d-9450ff8ffe26'
-client_secret =  'fg38Q~seCXF0V1hfvBdMoCXbX7ws7cXLkboqIc8j'
+client_secret =  'o6w8Q~NvXen7VrPYczsm66ZlWggG5bODrCmXEaSI'
 tenant_id = '2e932f25-355e-45b3-bd8b-764aaf3fd625'
 '''
 
